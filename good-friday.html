@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Good Friday</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --crimson: #8B0000;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --parchment: #F5EDD6;
+    --deep: #1A0A00;
+    --shadow: #3D1A00;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--parchment);
+    font-family: 'EB Garamond', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ─── Candle flame particles ─── */
+  .particles {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0;
+    animation: rise var(--dur) ease-in infinite;
+    animation-delay: var(--delay);
+    left: var(--x);
+    bottom: -10px;
+    box-shadow: 0 0 6px 2px rgba(201,168,76,0.5);
+  }
+  @keyframes rise {
+    0%   { opacity: 0; transform: translateY(0) scale(1); }
+    20%  { opacity: 1; }
+    80%  { opacity: 0.6; }
+    100% { opacity: 0; transform: translateY(-100vh) scale(0.3) translateX(20px); }
+  }
+
+  /* ─── Cross background ─── */
+  .cross-bg {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px; height: 400px;
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .cross-bg::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px; height: 400px;
+    background: var(--parchment);
+  }
+  .cross-bg::after {
+    content: '';
+    position: absolute;
+    top: 30%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px; height: 60px;
+    background: var(--parchment);
+  }
+
+  /* ─── Header ─── */
+  header {
+    position: relative; z-index: 10;
+    text-align: center;
+    padding: 60px 20px 40px;
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+    background: linear-gradient(180deg, rgba(139,0,0,0.3) 0%, transparent 100%);
+    animation: fadeDown 1.2s ease both;
+  }
+
+  .crown {
+    font-size: 2rem;
+    letter-spacing: 0.5rem;
+    color: var(--gold);
+    opacity: 0.7;
+    margin-bottom: 10px;
+    animation: fadeDown 1.4s ease both;
+  }
+
+  header h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2.4rem, 8vw, 5.5rem);
+    font-weight: 900;
+    color: var(--gold-light);
+    text-shadow: 0 0 40px rgba(201,168,76,0.5), 0 4px 20px rgba(0,0,0,0.8);
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+    animation: glow 3s ease-in-out infinite alternate;
+  }
+
+  .year-tag {
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 0.4em;
+    margin-top: 12px;
+    opacity: 0.65;
+    font-style: italic;
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 20px rgba(201,168,76,0.4), 0 4px 20px rgba(0,0,0,0.8); }
+    to   { text-shadow: 0 0 60px rgba(201,168,76,0.8), 0 4px 30px rgba(0,0,0,0.6); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── Main content ─── */
+  main {
+    position: relative; z-index: 10;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 60px 24px;
+    text-align: center;
+    animation: fadeUp 1.4s ease 0.3s both;
+  }
+
+  .cross-symbol {
+    font-size: 5rem;
+    color: var(--crimson);
+    filter: drop-shadow(0 0 20px rgba(139,0,0,0.8));
+    margin-bottom: 30px;
+    display: block;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { filter: drop-shadow(0 0 12px rgba(139,0,0,0.6)); transform: scale(1); }
+    50%       { filter: drop-shadow(0 0 35px rgba(201,168,76,0.5)); transform: scale(1.08); }
+  }
+
+  .greeting {
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    line-height: 1.9;
+    color: var(--parchment);
+    max-width: 640px;
+    margin: 0 auto 40px;
+    font-style: italic;
+    opacity: 0.92;
+  }
+
+  .divider {
+    display: flex; align-items: center; gap: 16px;
+    margin: 40px auto;
+    max-width: 400px;
+  }
+  .divider span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .divider i { color: var(--gold); font-size: 1.2rem; }
+
+  /* ─── Celebration Button ─── */
+  .celebrate-wrap { margin: 20px 0 50px; }
+
+  .celebrate-btn {
+    position: relative;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--deep);
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+    border: none;
+    padding: 18px 48px;
+    cursor: pointer;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 30px rgba(201,168,76,0.4);
+    overflow: hidden;
+  }
+  .celebrate-btn::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
+    transform: translateX(-100%);
+    transition: transform 0.5s;
+  }
+  .celebrate-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 40px rgba(201,168,76,0.6); }
+  .celebrate-btn:hover::before { transform: translateX(100%); }
+  .celebrate-btn:active { transform: translateY(0); }
+
+  /* ─── Confetti burst ─── */
+  .confetti-container {
+    position: fixed; inset: 0; pointer-events: none; z-index: 100;
+    display: none;
+  }
+  .confetti-container.active { display: block; }
+  .confetti-piece {
+    position: absolute;
+    width: 10px; height: 10px;
+    opacity: 0;
+    animation: confettiFall 2.5s ease forwards;
+  }
+  @keyframes confettiFall {
+    0%   { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+    100% { opacity: 0; transform: translateY(80vh) rotate(720deg) scale(0.5); }
+  }
+
+  /* ─── Message popup ─── */
+  .message-popup {
+    position: fixed; inset: 0; z-index: 200;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.7);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.4s;
+  }
+  .message-popup.show { opacity: 1; pointer-events: all; }
+  .popup-card {
+    background: linear-gradient(145deg, #2A0C00, #1A0A00);
+    border: 1px solid var(--gold);
+    box-shadow: 0 0 60px rgba(201,168,76,0.3), inset 0 0 40px rgba(139,0,0,0.1);
+    padding: 50px 40px;
+    max-width: 480px;
+    width: 90%;
+    text-align: center;
+    transform: scale(0.85);
+    transition: transform 0.4s;
+    position: relative;
+  }
+  .message-popup.show .popup-card { transform: scale(1); }
+  .popup-card .emoji { font-size: 3rem; margin-bottom: 16px; display: block; }
+  .popup-card h2 {
+    font-family: 'Cinzel Decorative', serif;
+    color: var(--gold-light);
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+  }
+  .popup-card p { font-style: italic; line-height: 1.8; opacity: 0.85; }
+  .popup-close {
+    margin-top: 28px;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Cinzel Decorative', serif;
+    padding: 10px 30px;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    transition: background 0.2s, color 0.2s;
+  }
+  .popup-close:hover { background: var(--gold); color: var(--deep); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── Footer ─── */
+  footer {
+    position: relative; z-index: 10;
+    border-top: 1px solid rgba(201,168,76,0.25);
+    background: linear-gradient(0deg, rgba(139,0,0,0.2) 0%, transparent 100%);
+    padding: 50px 24px 30px;
+    text-align: center;
+  }
+
+  footer h3 {
+    font-family: 'Cinzel Decorative', serif;
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    margin-bottom: 36px;
+    opacity: 0.7;
+  }
+
+  .verses {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    max-width: 860px;
+    margin: 0 auto 50px;
+  }
+
+  .verse-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 28px 22px;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .verse-card:hover {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.06);
+  }
+  .verse-card p {
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--parchment);
+    margin-bottom: 12px;
+    opacity: 0.88;
+  }
+  .verse-card cite {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    font-style: normal;
+    opacity: 0.8;
+  }
+
+  .maker {
+    font-size: 0.78rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    opacity: 0.45;
+    margin-top: 20px;
+    font-family: 'Cinzel Decorative', serif;
+  }
+</style>
+</head>
+<body>
+
+<!-- Background -->
+<div class="particles" id="particles"></div>
+<div class="cross-bg"></div>
+
+<!-- Confetti -->
+<div class="confetti-container" id="confetti"></div>
+
+<!-- Message Popup -->
+<div class="message-popup" id="popup">
+  <div class="popup-card">
+    <span class="emoji">✝️</span>
+    <h2>He is Risen!</h2>
+    <p>May the love and grace of Jesus Christ fill your heart today and always. Wishing you and your loved ones a blessed and meaningful Good Friday. His sacrifice is our eternal hope.</p>
+    <button class="popup-close" onclick="closePopup()">Amen · Close</button>
+  </div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="crown">✦ ✦ ✦</div>
+  <h1>Good Friday</h1>
+  <p class="year-tag">April 3, 2026 · In His Name</p>
+</header>
+
+<!-- Main -->
+<main>
+  <span class="cross-symbol">✝</span>
+
+  <p class="greeting">
+    On this sacred day, may you feel the depth of His love,<br/>
+    the power of His grace, and the hope of His promise.<br/>
+    Sending warmth, peace, and blessings to you and your family.
+  </p>
+
+  <div class="divider">
+    <span></span><i>✦</i><span></span>
+  </div>
+
+  <div class="celebrate-wrap">
+    <button class="celebrate-btn" onclick="celebrate()">
+      🕊️ &nbsp; Celebrate Good Friday &nbsp; 🕊️
+    </button>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer>
+  <h3>✦ &nbsp; Bible Verses &nbsp; ✦</h3>
+  <div class="verses">
+    <div class="verse-card">
+      <p>For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.</p>
+      <cite>John 3:16</cite>
+    </div>
+    <div class="verse-card">
+      <p>But he was pierced for our transgressions, he was crushed for our iniquities; the punishment that brought us peace was on him, and by his wounds we are healed.</p>
+      <cite>Isaiah 53:5</cite>
+    </div>
+    <div class="verse-card">
+      <p>Greater love has no one than this: to lay down one's life for one's friends.</p>
+      <cite>John 15:13</cite>
+    </div>
+  </div>
+
+  <p class="maker">Made with love &mdash; by Keith Singi</p>
+</footer>
+
+<script>
+  /* Particles */
+  const pc = document.getElementById('particles');
+  for (let i = 0; i < 40; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.setProperty('--x', Math.random() * 100 + 'vw');
+    p.style.setProperty('--dur', (4 + Math.random() * 8) + 's');
+    p.style.setProperty('--delay', (Math.random() * 10) + 's');
+    pc.appendChild(p);
+  }
+
+  /* Celebration */
+  function celebrate() {
+    launchConfetti();
+    setTimeout(() => document.getElementById('popup').classList.add('show'), 600);
+  }
+
+  function closePopup() {
+    document.getElementById('popup').classList.remove('show');
+  }
+
+  function launchConfetti() {
+    const container = document.getElementById('confetti');
+    container.innerHTML = '';
+    container.classList.add('active');
+    const colors = ['#C9A84C', '#8B0000', '#E8C97A', '#F5EDD6', '#FFD700', '#FF6B6B'];
+    const shapes = ['50%', '0%', '4px'];
+
+    for (let i = 0; i < 80; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.top = '-20px';
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.borderRadius = shapes[Math.floor(Math.random() * shapes.length)];
+      piece.style.width = (6 + Math.random() * 10) + 'px';
+      piece.style.height = (6 + Math.random() * 10) + 'px';
+      piece.style.animationDelay = (Math.random() * 0.8) + 's';
+      piece.style.animationDuration = (1.5 + Math.random() * 1.5) + 's';
+      container.appendChild(piece);
+    }
+
+    setTimeout(() => container.classList.remove('active'), 3500);
+  }
+</script>
+</body>
+</html>
